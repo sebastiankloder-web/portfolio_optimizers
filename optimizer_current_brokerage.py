@@ -3,35 +3,15 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-# Full portfolio holdings (all 20 tickers)
+# Full portfolio holdings as tickers with value
 current_holdings = {
-    'CBU':  2631,
-    'NEE':   323,
-    'DE':   1935,
-    'MCFT':   43,
-    'NVDA':  191,
-    'GOOGL': 386,
-    'DKS':   136,
-    'ANET':   37,
-    'FE':      5,
-    'SCHG': 3743,
-    'VGT':  2458,
-    'FNDX':  221,
-    'FNDF':  321,
-    'SCHF':  107,
-    'FTEC':  978,
-    'VOO':  2017,
-    'IJH':    73,
-    'VDE':   164,
-    'SCHD':   34,
-    'IBIT':   26,
-}
+    }
 
 # Automatically include every ticker in your portfolio
 selected = list(current_holdings.keys())
 
-# Total account value (set to 28000 if deploying cash, or use sum(current_holdings.values()))
-portfolio_value = 28000
+# Total account value
+portfolio_value = sum(current_holdings.values()))
 
 # Download historical data and drop any tickers that fail to load
 table = yf.download(selected, start='2021-01-01', end='2026-12-09', auto_adjust=True)['Close']
