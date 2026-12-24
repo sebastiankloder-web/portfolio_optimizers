@@ -1,11 +1,11 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import yfinance as yf  # Alternative to nasdaqdatalink
+import yfinance as yf
 
-selected = ['DIA', 'AVDE', 'SCHD', 'SCHG', 'AVUV']
+selected = [] # portfolio holdings as tickers
 
-table = yf.download(selected, start='2021-01-01', end='2026-12-20', auto_adjust=True)['Close'][selected]
+table = yf.download(selected, start='2021-01-01', end='2026-12-20', auto_adjust=True)['Close'][selected] # 5 years historical data
 
 # Calculate daily and annual returns
 returns_daily = table.pct_change().dropna()
